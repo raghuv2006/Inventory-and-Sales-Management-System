@@ -1,8 +1,8 @@
-# Python MySQL Inventory Management System
+# Inventory and Sales Management System
 
-A portfolio-ready inventory management application built with **Python 3.11+** and **MySQL 8+**. It demonstrates CRUD, relational database design, parameterized SQL, validation, environment-based configuration, modular architecture and automated tests.
+**Maintained by [Raghuvansh](https://github.com/raghuv2006)** · B.Tech in Information Technology, KIIT, Bhubaneswar
 
-> Educational portfolio project. It is not a production system without authentication, authorization, auditing, backups and deployment hardening.
+This command-line application uses **Python 3.11+** and **MySQL 8+** to manage a product catalogue, track stock levels and calculate the total value of inventory. The current version covers inventory management. Sales tracking is a planned extension.
 
 ## Features
 
@@ -49,7 +49,7 @@ CLI -> Validation -> ProductRepository -> DatabaseConnection -> MySQL
 ## Structure
 
 ```text
-python-mysql-inventory-management-system/
+Inventory-and-Sales-Management-System/
 ├── app/
 │   ├── __init__.py
 │   ├── cli.py
@@ -66,7 +66,7 @@ python-mysql-inventory-management-system/
 │   ├── database-design.md
 │   └── screenshots.md
 ├── tests/
-│   ├── test_repository_helpers.py
+│   ├── test_model.py
 │   └── test_validators.py
 ├── .env.example
 ├── .gitignore
@@ -82,8 +82,8 @@ python-mysql-inventory-management-system/
 ### 1. Clone
 
 ```bash
-git clone https://github.com/TU-USUARIO/python-mysql-inventory-management-system.git
-cd python-mysql-inventory-management-system
+git clone https://github.com/raghuv2006/Inventory-and-Sales-Management-System.git
+cd Inventory-and-Sales-Management-System
 ```
 
 ### 2. Virtual environment
@@ -170,6 +170,7 @@ For production, add authentication, roles, migrations, auditing, backups, struct
 
 ## Future improvements
 
+- Sales records and automatic stock updates
 - Tkinter or web interface
 - Supplier and purchase-order modules
 - Stock movement history
@@ -179,14 +180,6 @@ For production, add authentication, roles, migrations, auditing, backups, struct
 - GitHub Actions CI
 - Charts and reports
 
-## Portfolio value
+## Credits and licence
 
-This project demonstrates practical work with Python, SQL, MySQL integration, CRUD, validation, modular architecture, testing and Git/GitHub project organization.
-
-## Author
-
-**Duván** — Student / Junior Software Development Candidate
-
-## License
-
-MIT
+This repository is based on [Duván’s original Python MySQL Inventory Management System](https://github.com/duvanc15/python-mysql-inventory-management-system). The original copyright notice and [MIT licence](LICENSE) are included.
