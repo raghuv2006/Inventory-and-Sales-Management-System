@@ -1,6 +1,6 @@
 # Inventory and Sales Management System
 
-**Maintained by [Raghuvansh](https://github.com/raghuv2006)** · B.Tech in Information Technology, KIIT, Bhubaneswar
+**[Raghuvansh](https://github.com/raghuv2006)** · B.Tech in Information Technology, KIIT, Bhubaneswar
 
 This command-line application uses **Python 3.11+** and **MySQL 8+** to manage a product catalogue, track stock levels and calculate the total value of inventory. The current version covers inventory management. Sales tracking is a planned extension.
 
