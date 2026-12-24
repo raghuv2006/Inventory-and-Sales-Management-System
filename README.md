@@ -179,7 +179,3 @@ For production, add authentication, roles, migrations, auditing, backups, struct
 - Docker Compose
 - GitHub Actions CI
 - Charts and reports
-
-## Credits and licence
-
-This repository is based on [Duván’s original Python MySQL Inventory Management System](https://github.com/duvanc15/python-mysql-inventory-management-system). The original copyright notice and [MIT licence](LICENSE) are included.
