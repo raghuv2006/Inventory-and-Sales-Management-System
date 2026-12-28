@@ -56,6 +56,6 @@ The assistant checks keywords against a small catalogue and local text files. It
 
 Run `python -m unittest discover -s tests -v` for the offline checks. See the [walkthrough](PROJECT_OVERVIEW.md), [code guide](docs/architecture.md), [database notes](docs/database-design.md) and [manual checks](docs/screenshots.md).
 
-## Credits
+## Project history
 
-The inventory foundation comes from [Duván’s Python and MySQL inventory project](https://github.com/duvanc15/python-mysql-inventory-management-system/tree/87d48bdd099ca18c7c11e88df4421590a8ef520a) under the [MIT License](LICENSE). This version adds product and policy lookup, a manual AI prompt, an offline demo and an English terminal interface.
+The [original inventory code](https://github.com/raghuv2006/Inventory-and-Sales-Management-System/commit/eab4fba4d9b2a1294a9de6f3060f5bdeb0f406bd) was imported under the [MIT License](LICENSE). This version adds product and policy lookup, a manual AI prompt, an offline demo and an English terminal interface.
