@@ -1,43 +1,60 @@
+from .assistant import ask
 from .models import Product
-from .repository import ProductRepository
 from .validators import validate_name, validate_category, validate_price, validate_stock
 
+
 class InventoryCLI:
-    def __init__(self, repository: ProductRepository): self.repository = repository
+    def __init__(self, repository):
+        self.repository = repository
+
     def run(self):
         while True:
-            self.show_menu(); option=input('Seleccione una opción: ').strip()
+            print("\nINVENTORY AND PRODUCT SUPPORT")
+            print("1. List products    2. Search products    3. Add product")
+            print("4. Edit product     5. Delete product     6. Inventory value")
+            print("7. Ask support      0. Exit")
+            choice = input("Choose an option: ").strip()
             try:
-                if option=='1': self.list_products()
-                elif option=='2': self.search_products()
-                elif option=='3': self.create_product()
-                elif option=='4': self.update_product()
-                elif option=='5': self.delete_product()
-                elif option=='6': self.show_inventory_value()
-                elif option=='0': print('\nHasta luego.'); return
-                else: print('\nOpción no válida.')
-            except Exception as exc: print(f'\nNo fue posible completar la operación: {exc}')
-    @staticmethod
-    def show_menu():
-        print('\n'+'='*40); print(' INVENTORY MANAGEMENT SYSTEM'); print('='*40)
-        print('1. Listar productos'); print('2. Buscar productos'); print('3. Crear producto'); print('4. Actualizar producto'); print('5. Eliminar producto'); print('6. Valor total del inventario'); print('0. Salir'); print('='*40)
-    def list_products(self): self.print_products(self.repository.list_all())
-    def search_products(self): self.print_products(self.repository.search(input('Nombre a buscar: ')))
-    def create_product(self):
-        p=self.read_product_data(); print(f'\nProducto creado con ID {self.repository.create(p)}.')
-    def update_product(self):
-        pid=int(input('ID del producto: ')); p=Product(pid, validate_name(input('Nuevo nombre: ')), validate_category(input('Nueva categoría: ')), validate_price(input('Nuevo precio: ')), validate_stock(input('Nuevo stock: '))); self.repository.update(p); print('\nProducto actualizado.')
-    def delete_product(self):
-        pid=int(input('ID del producto a eliminar: '))
-        if input('Escriba SI para confirmar: ').strip().upper()=='SI': self.repository.delete(pid); print('\nProducto eliminado.')
-        else: print('\nOperación cancelada.')
-    def show_inventory_value(self): print(f'\nValor total del inventario: ${self.repository.total_inventory_value():,.2f}')
-    @staticmethod
-    def read_product_data():
-        return Product(None, validate_name(input('Nombre: ')), validate_category(input('Categoría: ')), validate_price(input('Precio: ')), validate_stock(input('Stock: ')))
-    @staticmethod
-    def print_products(products):
-        if not products: print('\nNo se encontraron productos.'); return
-        print('\n'+'-'*90); print(f"{'ID':<5}{'NOMBRE':<28}{'CATEGORÍA':<20}{'PRECIO':>15}{'STOCK':>10}"); print('-'*90)
-        for p in products: print(f'{p.id:<5}{p.name[:26]:<28}{p.category[:18]:<20}${p.price:>13,.2f}{p.stock:>10}')
-        print('-'*90)
+                if choice == "1":
+                    self.print_products(self.repository.list_all())
+                elif choice == "2":
+                    term = input("Product name: ")
+                    self.print_products(self.repository.search(term))
+                elif choice == "3":
+                    product = self.read_product()
+                    new_id = self.repository.create(product)
+                    print("Created product", new_id)
+                elif choice == "4":
+                    product_id = int(input("Product ID: "))
+                    count = self.repository.update(self.read_product(product_id))
+                    print("Product updated." if count else "No change. Check the ID and values.")
+                elif choice == "5":
+                    product_id = int(input("Product ID: "))
+                    if input("Type YES to delete: ").strip() == "YES":
+                        count = self.repository.delete(product_id)
+                        print("Deleted." if count else "Product not found.")
+                elif choice == "6":
+                    print(f"Total inventory value = {self.repository.total_inventory_value():,.2f}")
+                elif choice == "7":
+                    ask(self.repository.list_all())
+                elif choice == "0":
+                    break
+                else:
+                    print("Choose a number from 0 to 7.")
+            except (ValueError, OSError) as error:
+                print(error)
+
+    def read_product(self, product_id=None):
+        name = validate_name(input("Name: "))
+        category = validate_category(input("Category: "))
+        price = validate_price(input("Unit price: "))
+        stock = validate_stock(input("Units in stock: "))
+        return Product(product_id, name, category, price, stock)
+
+    def print_products(self, products):
+        if not products:
+            print("No products found.")
+            return
+        print("ID | Name | Category | Price | Stock")
+        for item in products:
+            print(f"{item.id} | {item.name} | {item.category} | {item.price:.2f} | {item.stock}")

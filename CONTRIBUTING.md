@@ -1,9 +1,5 @@
 # Contributing
 
-This is primarily a portfolio project, but suggestions are welcome.
+Keep SQL in the repository module and the support assistant read-only. Use fictional data in examples. Do not commit passwords or private customer information.
 
-- Use Python 3.11+.
-- Keep SQL inside repository/database modules.
-- Never commit credentials.
-- Add tests for new validation rules.
-- Use descriptive commits such as `feat: add supplier module`.
+Run the checks from the project folder with `python -m unittest discover -s tests -v`. Check changes to the database operations using a separate test database.
