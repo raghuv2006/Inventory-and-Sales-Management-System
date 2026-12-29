@@ -36,3 +36,9 @@ def validate_stock(value):
     if stock < 0 or stock > 2147483647:
         raise ValueError("Stock must be between 0 and 2147483647.")
     return stock
+
+
+def validate_quantity(quantity):
+    if type(quantity) is not int or not 1 <= quantity <= 2147483647:
+        raise ValueError("Quantity must be a positive whole number up to 2147483647.")
+    return quantity

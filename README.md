@@ -1,61 +1,68 @@
-# AI-Powered Inventory and Product Support Assistant
+# Inventory and Sales Management System
 
-A Python terminal app for a small electronics shop. Manage products in MySQL and answer questions about stock, prices and four sample store policies.
+A Python and MySQL terminal application for a small shop. A cashier can record sales and check stock. A shop owner can see what sold on a given day, how much revenue it earned and what needs restocking.
 
-**How AI fits in** — Python finds the facts and shows their sources. If you want a customer-friendly reply, the app prepares a prompt for you to paste into ChatGPT. This is a manual retrieval-augmented generation (RAG) workflow. No model runs inside the app. Nothing is sent automatically.
-
-## Try it in one minute
-
-Download and extract this repository. Open a terminal in the folder containing `app` and `database`. Use Python 3.11 or newer.
-
-```bash
-python -m app.demo
-```
-
-On Windows you can also use `py -m app.demo`. This read-only demo uses two sample products and needs no database, package installation or API key.
-
-> How many wireless mice are in stock and what is the warranty?
+**Example** — A shop has 20 wireless mice at ₹799 each. Selling five records ₹3,995 in revenue and leaves 15 in stock. A request for another 16 is rejected. The first sale and its original price stay on record.
 
 ```text
-[Demo] Wireless Mouse stock = 20 units.
-[warranty.txt] All five demo products have a 12-month warranty from purchase for manufacturing defects. Accidental damage is excluded.
+INVENTORY AND SALES
+ 1. List products     2. Search products   3. Add product
+ 4. Edit details      5. Delete product    6. Inventory value
+ 7. Record sale       8. Recent sales      9. Daily sales report
+10. Restock          11. Stock below 10    0. Exit
 ```
 
-Press Enter to finish or type `y` to see the optional prompt. Use fictional data when copying a prompt into an external service. Check any generated wording against the displayed sources.
+## Run locally
 
-## Run the full application
+Use Python 3.10+ and MySQL 8.0.16+ with InnoDB. Run these commands from the project root.
 
-1. Install the single Python dependency with `python -m pip install -r requirements.txt`.
-2. In MySQL Workbench, connect to your local MySQL 8 server. Open and run [schema.sql](database/schema.sql), then [seed.sql](database/seed.sql). This creates the database `inventario_portafolio`. The sample script inserts five products only if the table is empty.
-3. From the project folder, run `python -m app.main`. Enter the MySQL password at the terminal prompt. The default connection is local, on port 3306, with username `root`. For a different user or server, set the variables shown in [.env.example](.env.example) in your terminal or IDE. Existing users should move settings from any local .env file into their environment. The app no longer loads that file.
-4. Select **1** to check the catalogue, then **7** to ask a question. After any stock change use **7** again for a fresh read.
+1. Install the database connector.
 
-| Option | What happens |
-|---|---|
-| 1 or 2 | List all products or search by part of the stored name |
-| 3 or 4 | Add a product or edit it by ID |
-| 5 | Delete a product by ID after typing YES |
-| 6 | Sum unit price times quantity across the catalogue |
-| 7 | Look up stock, price or policy information without changing data |
-| 0 | Close the application |
+   ```sh
+   python -m pip install -r requirements.txt
+   ```
 
-## Questions to try
+2. Start the MySQL client with a setup account, for example `mysql -u root -p`. Run the following inside MySQL.
 
-- What is the price of the 1TB SSD?
-- How many keyboards are available and can I return one?
-- When will I get my money back?
-- Who is the supplier?
+   ```sql
+   SOURCE database/schema.sql;
+   SOURCE database/seed.sql;
+   EXIT;
+   ```
 
-Use one product per question and its full name for newly added products. The five sample products also have short English aliases. For example, “mice” matches “Wireless Mouse” and the original “Mouse inalámbrico”.
+   **Upgrading an existing installation?** Run only `SOURCE database/schema.sql;` to add the sales table. It leaves the existing products in place. The optional seed file loads five sample products only when the catalogue is empty.
 
-## Scope
+3. Start the application.
 
-The assistant checks keywords against a small catalogue and local text files. It can miss unfamiliar phrasing and may answer only the recognised part of a question. Store policies and prices are fictional. There is no order processing or sales history. The original repository URL is retained for existing links.
+   ```sh
+   python -m app.main
+   ```
 
-## Verify and explore
+   The default connection is `root@localhost:3306` with database `inventario_portafolio`. The program prompts for a password unless `DB_PASSWORD` is set. See [.env.example](.env.example) for settings to export in your shell or IDE. The program does not load a file automatically. For routine use, choose an account with only the table permissions in the [database notes](docs/database-design.md).
 
-Run `python -m unittest discover -s tests -v` for the offline checks. See the [walkthrough](PROJECT_OVERVIEW.md), [code guide](docs/architecture.md), [database notes](docs/database-design.md) and [manual checks](docs/screenshots.md).
+4. Try the [five-minute checkout demo](docs/demo.md).
+
+## How it works
+
+- **Checkout** locks one product row, checks the quantity, deducts stock and saves the sale in one transaction. A failed insert rolls back the deduction.
+- **Stock control** separates restocking from price and name changes. The low-stock list includes products with 0–9 units.
+- **History** shows the latest 20 sales with the names and prices used at checkout. A foreign key protects products referenced by sales.
+- **Reporting** groups a selected day's sales by product, ranks them by units sold and totals revenue. Inventory value uses today's selling prices.
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+By default, 14 tests run and 7 MySQL tests are skipped. For all 21 tests, follow the [integration test instructions](CONTRIBUTING.md). These include a simulated write failure and two connections competing for the last unit.
+
+## Design and scope
+
+See the [project overview](PROJECT_OVERVIEW.md), [checkout walkthrough](docs/architecture.md) and [schema and report examples](docs/database-design.md).
+
+Each sale covers one product and a positive number of units. The program does not handle shopping carts, returns, taxes, payments or staff accounts. Revenue is the sum of sale amounts. Profit would also require product costs.
 
 ## Project history
 
-The [original inventory code](https://github.com/raghuv2006/Inventory-and-Sales-Management-System/commit/eab4fba4d9b2a1294a9de6f3060f5bdeb0f406bd) was imported under the [MIT License](LICENSE). This version adds product and policy lookup, a manual AI prompt, an offline demo and an English terminal interface.
+The [original inventory code](https://github.com/raghuv2006/Inventory-and-Sales-Management-System/commit/eab4fba4d9b2a1294a9de6f3060f5bdeb0f406bd) was imported under the [MIT License](LICENSE). This version adds a terminal checkout, stock controls, sales reports and database tests.
